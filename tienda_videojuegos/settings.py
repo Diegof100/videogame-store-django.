@@ -1,0 +1,128 @@
+from pathlib import Path
+import os
+from dotenv import load_dotenv
+
+# ---------------------------------------------------
+# Ruta base del proyecto
+# ---------------------------------------------------
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# ---------------------------------------------------
+# Determinar entorno: desarrollo o producción
+# ---------------------------------------------------
+# En PythonAnywhere definir DJANGO_PRODUCTION=1 en consola o WSGI
+IS_PRODUCTION = os.environ.get('DJANGO_PRODUCTION') == '1'
+
+# ---------------------------------------------------
+# Cargar variables de entorno
+# ---------------------------------------------------
+ENV_FILE = Path(__file__).resolve().parent.parent.parent / ('.venv' if IS_PRODUCTION else '.venv.development')
+load_dotenv(ENV_FILE)
+
+# ---------------------------------------------------
+# Seguridad y depuración
+# ---------------------------------------------------
+SECRET_KEY = 'clave_secreta_local_para_desarrollo_123'
+DEBUG = True
+ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+
+# ---------------------------------------------------
+# Aplicaciones instaladas
+# ---------------------------------------------------
+INSTALLED_APPS = [
+    'django.contrib.admin',
+    'django.contrib.auth',
+    'django.contrib.contenttypes',
+    'django.contrib.sessions',
+    'django.contrib.messages',
+    'django.contrib.staticfiles',
+    'home',
+    'catalogo',
+    'buscador',
+    'usuarios',
+    'carrito',
+]
+
+# ---------------------------------------------------
+# Middleware
+# ---------------------------------------------------
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+]
+
+# ---------------------------------------------------
+# URLs y WSGI
+# ---------------------------------------------------
+ROOT_URLCONF = 'tienda_videojuegos.urls'
+
+TEMPLATES = [
+    {
+        'BACKEND': 'django.template.backends.django.DjangoTemplates',
+        'DIRS': [BASE_DIR / 'templates'],
+        'APP_DIRS': True,
+        'OPTIONS': {
+            'context_processors': [
+                'django.template.context_processors.request',
+                'django.contrib.auth.context_processors.auth',
+                'django.contrib.messages.context_processors.messages',
+                'carrito.context_processors.carrito_total',
+            ],
+        },
+    },
+]
+
+WSGI_APPLICATION = 'tienda_videojuegos.wsgi.application'
+
+# ---------------------------------------------------
+# Base de datos
+# ---------------------------------------------------
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': BASE_DIR / 'db.sqlite3',
+    }
+}
+
+# ---------------------------------------------------
+# Validación de contraseñas
+# ---------------------------------------------------
+AUTH_PASSWORD_VALIDATORS = [
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator',},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',},
+]
+
+# ---------------------------------------------------
+# Internacionalización
+# ---------------------------------------------------
+LANGUAGE_CODE = 'es-es'
+TIME_ZONE = 'UTC'
+USE_I18N = True
+USE_TZ = True
+
+# ---------------------------------------------------
+# Archivos estáticos
+# ---------------------------------------------------
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# ---------------------------------------------------
+# Configuración de usuarios
+# ---------------------------------------------------
+AUTH_USER_MODEL = 'usuarios.Usuario'
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'login'
+
+# ---------------------------------------------------
+# Campo por defecto para PK
+# ---------------------------------------------------
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
