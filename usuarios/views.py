@@ -24,6 +24,8 @@ def login_view(request):
             login(request, usuario)
             messages.success(request, "Inicio de sesión correcto.")
             return redirect('home')
+        #  cambios en desarrollo
+
         else:
             messages.error(request, "Usuario o contraseña incorrectos.")
     else:
